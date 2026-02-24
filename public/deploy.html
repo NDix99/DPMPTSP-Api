@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPMPTSP Deployment Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+        }
+
+        .key-input {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .key-input input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .key-input input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: white;
+            border: none;
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .output {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .success {
+            color: #38ef7d;
+        }
+
+        .error {
+            color: #f5576c;
+        }
+
+        .warning {
+            color: #ffa502;
+        }
+
+        .info {
+            color: #4facfe;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 DPMPTSP Deployment Dashboard</h1>
+            <p>Deployment tanpa terminal - Jalankan command artisan via browser</p>
+        </div>
+
+        <div class="key-input">
+            <label for="deployKey" style="display: block; margin-bottom: 5px; font-weight: 600; color: #333;">
+                Deployment Key:
+            </label>
+            <input type="password" id="deployKey" placeholder="Masukkan deployment key" value="dpmptsp-deploy-2024">
+            <small style="color: #666;">Default: dpmptsp-deploy-2024 (ganti di production!)</small>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-warning" onclick="runCommand('optimize-clear')">
+                🧹 Clear Cache
+            </button>
+
+            <button class="btn btn-success" onclick="runCommand('storage-link')">
+                🔗 Storage Link
+            </button>
+
+            <button class="btn btn-info" onclick="runCommand('optimize')">
+                ⚡ Optimize
+            </button>
+
+            <button class="btn btn-warning" onclick="runCommand('migrate')">
+                🗄️ Migrate
+            </button>
+
+            <button class="btn btn-warning" onclick="runCommand('composer-install')">
+                📦 Composer Install
+            </button>
+
+            <button class="btn btn-primary" onclick="runCommand('full')">
+                🚀 Full Deploy
+            </button>
+
+            <button class="btn" onclick="runCommand('status')">
+                📊 Check Status
+            </button>
+        </div>
+
+        <div class="output" id="output">
+            Selamat datang di DPMPTSP Deployment Dashboard!
+
+            Pilih command yang ingin dijalankan:
+
+            🧹 Clear Cache - Membersihkan semua cache (config, route, view, dll)
+            🔗 Storage Link - Membuat symbolic link untuk storage
+            ⚡ Optimize - Cache konfigurasi untuk production
+            🗄️ Migrate - Menjalankan database migrations
+            📦 Composer Install - Install dependencies (fix jenssegers/agent error)
+            🚀 Full Deploy - Menjalankan semua proses deployment (include composer install)
+            📊 Check Status - Melihat status aplikasi
+
+            Pastikan deployment key sudah benar sebelum menjalankan command.
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = window.location.origin;
+        const output = document.getElementById('output');
+        const loading = document.getElementById('loading');
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString('id-ID');
+            const className = type;
+            output.innerHTML += `\n<span class="${className}">[${timestamp}] ${message}</span>`;
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function clearOutput() {
+            output.innerHTML = '';
+        }
+
+        async function runCommand(command) {
+            const key = document.getElementById('deployKey').value;
+
+            if (!key) {
+                alert('Masukkan deployment key terlebih dahulu!');
+                return;
+            }
+
+            // Disable all buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => btn.disabled = true);
+
+            // Show loading
+            loading.classList.add('active');
+
+            clearOutput();
+            log(`🚀 Menjalankan command: ${command}`, 'info');
+            log(`📡 Menghubungi server...`, 'info');
+
+            try {
+                const url = `${API_BASE}/api/deploy/${command}?key=${encodeURIComponent(key)}`;
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.success) {
+                    log(`✅ ${data.message}`, 'success');
+
+                    if (data.results) {
+                        log(`\n📋 Detail:`, 'info');
+                        data.results.forEach(result => {
+                            log(`   ✓ ${result}`, 'success');
+                        });
+                    }
+
+                    if (data.output) {
+                        log(`\n📄 Output:`, 'info');
+                        log(data.output, 'info');
+                    }
+
+                    if (data.info) {
+                        log(`\n📊 Informasi Aplikasi:`, 'info');
+                        Object.entries(data.info).forEach(([key, value]) => {
+                            log(`   ${key}: ${value}`, 'info');
+                        });
+                    }
+
+                    if (data.note) {
+                        log(`\n⚠️  ${data.note}`, 'warning');
+                    }
+
+                    log(`\n⏰ ${data.timestamp}`, 'info');
+                } else {
+                    log(`❌ Error: ${data.message}`, 'error');
+                    if (data.error) {
+                        log(`   ${data.error}`, 'error');
+                    }
+                }
+            } catch (error) {
+                log(`❌ Network Error: ${error.message}`, 'error');
+                log(`   Pastikan API server berjalan dan key benar`, 'error');
+            } finally {
+                // Hide loading
+                loading.classList.remove('active');
+
+                // Enable all buttons
+                buttons.forEach(btn => btn.disabled = false);
+            }
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('deployKey').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                runCommand('status');
+            }
+        });
+    </script>
+</body>
+
+</html>

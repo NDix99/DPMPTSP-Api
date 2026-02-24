@@ -1,0 +1,9 @@
+# Ignore temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Ignore OS files
+.DS_Store
+Thumbs.db

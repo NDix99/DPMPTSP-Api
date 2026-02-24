@@ -1,0 +1,289 @@
+{
+    "info": {
+        "name": "DPMPTSP CMS API",
+        "description": "Complete API collection for DPMPTSP CMS",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8000/api",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "Login",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/login",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "login"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Public CMS",
+            "item": [
+                {
+                    "name": "Homepage",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/cms/homepage",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cms",
+                                "homepage"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "News List",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/cms/news",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cms",
+                                "news"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "News Detail",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/cms/news/:slug",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cms",
+                                "news",
+                                ":slug"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "slug",
+                                    "value": "peluncuran-sistem-perizinan-online-terbaru"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Search",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/cms/search?q=perizinan",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cms",
+                                "search"
+                            ],
+                            "query": [
+                                {
+                                    "key": "q",
+                                    "value": "perizinan"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Submit Contact",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"08123456789\",\n  \"subject\": \"Pertanyaan\",\n  \"message\": \"Saya ingin bertanya...\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/cms/contact-messages",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cms",
+                                "contact-messages"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Admin CMS",
+            "item": [
+                {
+                    "name": "Dashboard Stats",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/cms/admin/statistics/dashboard",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cms",
+                                "admin",
+                                "statistics",
+                                "dashboard"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Hero",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"title\": \"New Hero\",\n  \"subtitle\": \"Subtitle\",\n  \"description\": \"Description\",\n  \"image\": \"/images/hero.jpg\",\n  \"cta_text\": \"Learn More\",\n  \"cta_link\": \"/services\",\n  \"is_active\": true,\n  \"order\": 1\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/cms/admin/heroes",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cms",
+                                "admin",
+                                "heroes"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create News",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"category_id\": 1,\n  \"title\": \"Berita Baru\",\n  \"excerpt\": \"Ringkasan\",\n  \"content\": \"Konten lengkap...\",\n  \"featured_image\": \"/images/news.jpg\",\n  \"author\": \"Admin\",\n  \"published_at\": \"2026-02-19 10:00:00\",\n  \"is_published\": true\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/cms/admin/news",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cms",
+                                "admin",
+                                "news"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Upload Image",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "image",
+                                    "type": "file",
+                                    "src": ""
+                                },
+                                {
+                                    "key": "folder",
+                                    "value": "news",
+                                    "type": "text"
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/cms/admin/upload/image",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cms",
+                                "admin",
+                                "upload",
+                                "image"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
